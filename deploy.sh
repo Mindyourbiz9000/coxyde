@@ -43,7 +43,15 @@ BUCKET="$(out BucketName)"
 DIST="$(out DistributionId)"
 
 echo "==> Envoi des fichiers vers s3://$BUCKET"
-aws s3 sync site/ "s3://$BUCKET/" --delete --region "$REGION" --exclude "photos/LISEZMOI.txt"
+# Pages, styles et scripts : le navigateur revérifie à chaque visite (pas de vieille version
+# gardée en mémoire par Safari). Photos et police : gardées une semaine.
+FRAIS="public, max-age=0, s-maxage=86400, must-revalidate"
+aws s3 sync site/ "s3://$BUCKET/" --delete --region "$REGION" --exclude "photos/LISEZMOI.txt" \
+  --exclude "*.html" --exclude "*.css" --exclude "*.js" --exclude "*.txt" \
+  --cache-control "public, max-age=604800"
+aws s3 sync site/ "s3://$BUCKET/" --delete --region "$REGION" --exclude "*" \
+  --include "*.html" --include "*.css" --include "*.js" --include "robots.txt" \
+  --cache-control "$FRAIS"
 
 echo "==> Vidage du cache CloudFront"
 aws cloudfront create-invalidation --distribution-id "$DIST" --paths "/*" --query "Invalidation.Id" --output text
