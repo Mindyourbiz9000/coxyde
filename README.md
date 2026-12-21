@@ -74,7 +74,7 @@ Les coordonnées de la propriétaire, l'adresse de l'appartement et l'IBAN sont 
 
 Déposer le fichier dans `site/photos/`, puis dans `site/index.html` copier un bloc
 `<button class="shot" ...>` de la section « Photos » (ou d'une chambre) et changer le nom
-du fichier et la légende. La grande photo d'accueil est `photos/sejour-vue-mer.jpg`.
+du fichier et la légende. La grande photo d'accueil est `photos/vue-plage.jpg`.
 La visionneuse reprend toutes les photos de la page, dans l'ordre. Ensuite lancer `./deploy.sh`.
 
 Pour éclaircir une photo terne : `python3 tools/embellir-photos.py source.jpg site/photos/nom.jpg`.

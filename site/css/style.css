@@ -194,8 +194,8 @@ a { color: inherit; }
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(9, 25, 30, 0.8) 0%, rgba(9, 25, 30, 0.66) 38%, rgba(9, 25, 30, 0.3) 60%, rgba(9, 25, 30, 0) 82%),
-    linear-gradient(0deg, rgba(9, 25, 30, 0.5) 0%, rgba(9, 25, 30, 0) 42%);
+    radial-gradient(ellipse 70% 80% at 22% 72%, rgba(9, 25, 30, 0.78) 0%, rgba(9, 25, 30, 0.55) 45%, rgba(9, 25, 30, 0) 100%),
+    linear-gradient(0deg, rgba(9, 25, 30, 0.45) 0%, rgba(9, 25, 30, 0) 40%);
 }
 
 .hero-text {
@@ -597,7 +597,7 @@ a { color: inherit; }
   .localnav ul { display: none; }
   .wrap, .localnav-inner { padding: 0 20px; }
 
-  .hero-img { object-position: 72% 50%; }
+  .hero-img { object-position: 40% 50%; }
 
   .hero::after {
     background: linear-gradient(0deg, rgba(9, 25, 30, 0.86) 0%, rgba(9, 25, 30, 0.6) 34%, rgba(9, 25, 30, 0.08) 62%, rgba(9, 25, 30, 0) 100%);
