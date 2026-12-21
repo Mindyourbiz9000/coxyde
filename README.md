@@ -47,11 +47,11 @@ Mises à jour suivantes (photos, textes) :
 ```
 
 Nom de domaine : `laspalmas215.be` (enregistré chez Combell, DNS confiés à Route 53).
-Zone Route 53 `Z04862742888UQ8BWJLGH`, certificat ACM en us-east-1 couvrant le domaine et `www.`.
+Zone Route 53 `Z01861392AFC4UG5TO8XN`, certificat ACM en us-east-1 couvrant le domaine et `www.`.
 Le domaine se branche une seule fois (les déploiements suivants gardent ces valeurs) :
 
 ```bash
-DOMAIN_NAME=laspalmas215.be CERTIFICATE_ARN=arn:aws:acm:us-east-1:158346964722:certificate/bf97fffc-4223-4188-a1ab-5908d190243f HOSTED_ZONE_ID=Z04862742888UQ8BWJLGH ./deploy.sh
+DOMAIN_NAME=laspalmas215.be CERTIFICATE_ARN=arn:aws:acm:us-east-1:158346964722:certificate/bf97fffc-4223-4188-a1ab-5908d190243f HOSTED_ZONE_ID=Z01861392AFC4UG5TO8XN ./deploy.sh
 ```
 
 `www.laspalmas215.be` redirige vers `laspalmas215.be`.
