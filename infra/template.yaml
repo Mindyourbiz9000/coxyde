@@ -10,11 +10,11 @@ Parameters:
   DomainName:
     Type: String
     Default: ""
-    Description: "(Optionnel) Nom de domaine, ex. www.coxyde-laspalmas.be"
+    Description: "(Optionnel) Domaine sans www, ex. laspalmas215.be (www. est ajouté et redirigé vers lui)"
   CertificateArn:
     Type: String
     Default: ""
-    Description: "(Optionnel) Certificat ACM en us-east-1 couvrant DomainName"
+    Description: "(Optionnel) Certificat ACM en us-east-1 couvrant DomainName et www.DomainName"
   HostedZoneId:
     Type: String
     Default: ""
@@ -51,20 +51,31 @@ Resources:
         SigningBehavior: always
         SigningProtocol: sigv4
 
-  # Protege /admin par mot de passe (cookie pose par /connexion/) et sert index.html pour les dossiers.
+  # Redirige www. vers le domaine sans www, protege /admin par mot de passe
+  # (cookie pose par /connexion/) et sert index.html pour les dossiers.
   RouterFunction:
     Type: AWS::CloudFront::Function
     Properties:
       Name: !Sub "${AWS::StackName}-router"
       AutoPublish: true
       FunctionConfig:
-        Comment: Mot de passe sur /admin + index.html
+        Comment: Redirection www + mot de passe sur /admin + index.html
         Runtime: cloudfront-js-2.0
       FunctionCode: !Sub |
         var MOT_DE_PASSE = "${AdminPassword}";
+        var DOMAINE = "${DomainName}";
         function handler(event) {
           var req = event.request;
           var uri = req.uri;
+          var host = req.headers.host ? req.headers.host.value : "";
+          if (DOMAINE && host === "www." + DOMAINE) {
+            var q = Object.keys(req.querystring).map(function (k) { return k + "=" + req.querystring[k].value; }).join("&");
+            return {
+              statusCode: 301,
+              statusDescription: "Moved Permanently",
+              headers: { location: { value: "https://" + DOMAINE + uri + (q ? "?" + q : "") } }
+            };
+          }
           if (uri === "/admin" || uri.indexOf("/admin/") === 0) {
             var c = req.cookies["coxyde_admin"];
             var ok = false;
@@ -100,7 +111,7 @@ Resources:
         HttpVersion: http2and3
         PriceClass: PriceClass_100
         DefaultRootObject: index.html
-        Aliases: !If [HasDomain, [!Ref DomainName], !Ref "AWS::NoValue"]
+        Aliases: !If [HasDomain, [!Ref DomainName, !Sub "www.${DomainName}"], !Ref "AWS::NoValue"]
         ViewerCertificate: !If
           - HasDomain
           - AcmCertificateArn: !Ref CertificateArn
@@ -159,6 +170,16 @@ Resources:
             DNSName: !GetAtt Distribution.DomainName
             HostedZoneId: Z2FDTNDATAQYW2
         - Name: !Ref DomainName
+          Type: AAAA
+          AliasTarget:
+            DNSName: !GetAtt Distribution.DomainName
+            HostedZoneId: Z2FDTNDATAQYW2
+        - Name: !Sub "www.${DomainName}"
+          Type: A
+          AliasTarget:
+            DNSName: !GetAtt Distribution.DomainName
+            HostedZoneId: Z2FDTNDATAQYW2
+        - Name: !Sub "www.${DomainName}"
           Type: AAAA
           AliasTarget:
             DNSName: !GetAtt Distribution.DomainName

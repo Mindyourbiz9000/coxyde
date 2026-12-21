@@ -6,7 +6,8 @@
 #   ADMIN_PASSWORD=xxx ./deploy.sh   # premier déploiement ou changement de mot de passe
 #
 # Variables optionnelles : STACK_NAME, AWS_REGION,
-#   DOMAIN_NAME, CERTIFICATE_ARN (us-east-1), HOSTED_ZONE_ID
+#   DOMAIN_NAME (sans www), CERTIFICATE_ARN (us-east-1), HOSTED_ZONE_ID
+# Une variable non fournie garde sa valeur actuelle (mot de passe, domaine...).
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -17,11 +18,15 @@ if [[ -z "${ADMIN_PASSWORD:-}" ]] && ! aws cloudformation describe-stacks --stac
   echo "Premier déploiement : définissez ADMIN_PASSWORD (ex. ADMIN_PASSWORD=monmotdepasse ./deploy.sh)" >&2
   exit 1
 fi
-params=("AdminPassword=${ADMIN_PASSWORD:-}" "DomainName=${DOMAIN_NAME:-}" "CertificateArn=${CERTIFICATE_ARN:-}" "HostedZoneId=${HOSTED_ZONE_ID:-}")
+# Seules les valeurs fournies sont envoyées : les autres gardent leur valeur actuelle.
+params=()
+[[ -n "${ADMIN_PASSWORD:-}" ]] && params+=("AdminPassword=$ADMIN_PASSWORD")
+[[ -n "${DOMAIN_NAME:-}" ]] && params+=("DomainName=$DOMAIN_NAME")
+[[ -n "${CERTIFICATE_ARN:-}" ]] && params+=("CertificateArn=$CERTIFICATE_ARN")
+[[ -n "${HOSTED_ZONE_ID:-}" ]] && params+=("HostedZoneId=$HOSTED_ZONE_ID")
 
-# Sans ADMIN_PASSWORD, l'infrastructure existe déjà : on publie seulement le contenu.
-# (Pour changer le mot de passe ou ajouter un domaine, relancer avec ADMIN_PASSWORD=...)
-if [[ -z "${ADMIN_PASSWORD:-}" ]]; then
+# Sans aucune de ces variables, l'infrastructure existe déjà : on publie seulement le contenu.
+if [[ ${#params[@]} -eq 0 ]]; then
   echo "==> Infrastructure inchangée, publication du contenu"
 else
   echo "==> Déploiement de l'infrastructure"

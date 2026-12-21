@@ -46,11 +46,15 @@ Mises à jour suivantes (photos, textes) :
 ./deploy.sh
 ```
 
-Avec un nom de domaine (certificat ACM à créer d'abord en **us-east-1**) :
+Nom de domaine : `laspalmas215.be` (enregistré chez Combell, DNS confiés à Route 53).
+Zone Route 53 `Z04862742888UQ8BWJLGH`, certificat ACM en us-east-1 couvrant le domaine et `www.`.
+Le domaine se branche une seule fois (les déploiements suivants gardent ces valeurs) :
 
 ```bash
-DOMAIN_NAME=www.exemple.be CERTIFICATE_ARN=arn:aws:acm:us-east-1:... HOSTED_ZONE_ID=Z123... ./deploy.sh
+DOMAIN_NAME=laspalmas215.be CERTIFICATE_ARN=arn:aws:acm:us-east-1:158346964722:certificate/bf97fffc-4223-4188-a1ab-5908d190243f HOSTED_ZONE_ID=Z04862742888UQ8BWJLGH ./deploy.sh
 ```
+
+`www.laspalmas215.be` redirige vers `laspalmas215.be`.
 
 Le script affiche à la fin l'adresse du site et de la page admin.
 La page admin demande seulement le mot de passe (pas d'identifiant). Il est mémorisé un an dans le navigateur.
