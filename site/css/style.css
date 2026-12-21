@@ -393,8 +393,11 @@ a { color: inherit; }
   gap: 12px;
 }
 
+.g-vue { grid-column: span 6; grid-row: span 3; }
+.g-vue img { object-position: 50% 62%; }
 .g-sejour { grid-column: span 4; grid-row: span 3; }
 .g-douche { grid-column: span 2; grid-row: span 3; }
+.g-plage, .g-salon, .g-coucher, .g-soir { grid-column: span 3; grid-row: span 3; }
 .g-manger, .g-cuisine, .g-garage { grid-column: span 2; grid-row: span 2; }
 
 /* ---------- Bon à savoir (liste groupée façon réglages iPhone) ---------- */
@@ -608,8 +611,9 @@ a { color: inherit; }
     gap: 10px;
   }
 
-  .g-sejour, .g-manger { grid-column: span 2; grid-row: span 2; }
-  .g-douche { grid-column: span 1; grid-row: span 2; }
+  .g-vue, .g-sejour, .g-salon, .g-manger, .g-coucher, .g-soir { grid-column: span 2; grid-row: span 2; }
+  .g-douche, .g-plage { grid-column: span 1; grid-row: span 2; }
+  .g-plage img { object-position: 68% 50%; }
   .g-cuisine, .g-garage { grid-column: span 1; grid-row: span 1; }
 
   .shot span { left: 8px; bottom: 8px; padding: 5px 10px; font-size: 0.8125rem; }
