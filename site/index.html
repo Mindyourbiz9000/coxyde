@@ -2,111 +2,184 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Las Palmas Coxyde | Appartement face à la mer sur la digue</title>
-  <meta name="description" content="Appartement face à la mer sur la digue de Coxyde (Koksijde), résidence Las Palmas, 3e étage. 3 chambres, jusqu'à 6+1 personnes, terrasse et garage.">
+  <meta name="description" content="Appartement sur la digue de Coxyde (Koksijde), résidence Las Palmas, 3e étage, face à la mer. 3 chambres, jusqu'à 6+1 personnes, terrasse et garage. Location à la semaine.">
   <meta property="og:title" content="Las Palmas Coxyde, appartement face à la mer">
-  <meta property="og:description" content="Sur la digue de Coxyde, face au brise-lames où viennent séjourner les phoques.">
+  <meta property="og:description" content="Sur la digue de Coxyde, face au brise-lames où viennent si souvent séjourner les phoques.">
   <meta property="og:image" content="photos/sejour-vue-mer.jpg">
-  <meta name="theme-color" content="#0b2a3c">
+  <meta name="theme-color" content="#f3f6f6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1d22" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌊</text></svg>">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/young-serif.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<header class="hero">
-  <div class="topbar">
-    <span class="brand">Las Palmas <small>Coxyde</small></span>
-  </div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-bed" viewBox="0 0 24 24"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 4v6"/><path d="M2 18h20"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></symbol>
+    <symbol id="i-in" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></symbol>
+    <symbol id="i-euro" viewBox="0 0 24 24"><path d="M4 10h12"/><path d="M4 14h9"/><path d="M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2"/></symbol>
+    <symbol id="i-clean" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15v4M17 17h4"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  </defs>
+</svg>
 
-  <div class="hero-inner">
-    <p class="eyebrow">Bienvenue à Koksijde</p>
-    <h1>Face à la mer,<br><em>sur la digue</em> de Coxyde</h1>
-    <p class="lead">Résidence Las Palmas, 3<sup>e</sup> étage, face au brise-lames où viennent si souvent séjourner les phoques.</p>
-    <ul class="facts">
-      <li><strong>6+1</strong> personnes</li>
-      <li><strong>3</strong> chambres</li>
-      <li><strong>Terrasse</strong> ensoleillée</li>
-      <li><strong>Garage</strong> privé</li>
+<nav class="localnav" aria-label="Sections">
+  <div class="localnav-inner">
+    <a class="brand" href="#top">Las Palmas</a>
+    <ul>
+      <li><a href="#appartement">L'appartement</a></li>
+      <li><a href="#chambres">Les chambres</a></li>
+      <li><a href="#photos">Photos</a></li>
+      <li><a href="#infos">Bon à savoir</a></li>
     </ul>
   </div>
+</nav>
 
-  <div class="waves" aria-hidden="true">
-    <svg class="wave w1" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 60c120-40 240-40 360 0s240 40 360 0 240-40 360 0 240 40 360 0v60H0z"/></svg>
-    <svg class="wave w2" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 80c180-30 360-30 540 0s360 30 540 0 270-30 360-10v50H0z"/></svg>
+<header class="hero" id="top">
+  <img class="hero-img" src="photos/sejour-vue-mer.jpg" alt="Le séjour et sa grande baie vitrée qui donne sur la plage et la mer" fetchpriority="high">
+  <div class="hero-text">
+    <h1>Face à la mer, sur la digue de Coxyde</h1>
+    <p>Troisième étage de la résidence Las Palmas, face au brise-lames où viennent si souvent séjourner les phoques.</p>
   </div>
 </header>
 
 <main>
 
-  <section class="block">
-    <div class="container two">
-      <div>
-        <h2>L'appartement</h2>
-        <p>
-          Un très large séjour lumineux vous permet de profiter au mieux du spectacle de la mer
-          et du plaisir d'être en contact direct avec la plage.
-        </p>
-        <p>
-          3 chambres, salon, salle à manger, cuisine équipée, salle de bain (douche) et WC séparé.
-          À l'arrière, une terrasse au soleil le matin et l'après-midi.
-          Le garage, dans l'immeuble, est accessible directement par l'ascenseur.
-        </p>
+  <section class="section" id="appartement" aria-labelledby="t-appart">
+    <div class="wrap split">
+      <div class="prose">
+        <h2 id="t-appart">L'appartement</h2>
+        <p class="intro">Un très large séjour, lumineux, donne sur la mer et la plage.</p>
+        <p>L'appartement compte trois chambres, un salon, une salle à manger, une cuisine équipée, une salle de bain avec douche et un WC séparé.</p>
       </div>
-      <div>
-        <h3>Les chambres</h3>
-        <ul class="rooms">
-          <li><i style="--c:#8fb6e3"></i><span><b>Bleue</b> 2 lits simples, accès terrasse</span></li>
-          <li><i style="--c:#f0cf6b"></i><span><b>Jaune</b> 1 lit double 140 cm, évier, accès terrasse</span></li>
-          <li><i style="--c:#f2a7ad"></i><span><b>Rose</b> 2 lits superposés + 1 lit gigogne, évier</span></li>
-        </ul>
+      <ul class="specs">
+        <li><svg class="ic"><use href="#i-users"/></svg><span><b>Jusqu'à 6+1 personnes</b></span></li>
+        <li><svg class="ic"><use href="#i-bed"/></svg><span><b>3 chambres</b></span></li>
+        <li><svg class="ic"><use href="#i-sun"/></svg><span><b>Terrasse à l'arrière</b>Au soleil le matin et l'après-midi</span></li>
+        <li><svg class="ic"><use href="#i-car"/></svg><span><b>Garage dans l'immeuble</b>Accessible directement depuis l'appartement par l'ascenseur</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section tint" id="chambres" aria-labelledby="t-chambres">
+    <div class="wrap">
+      <h2 id="t-chambres">Les chambres</h2>
+      <div class="rooms">
+        <article class="room" style="--room:var(--bleue);--room-bg:var(--bleue-bg)">
+          <button class="shot" type="button" data-full="photos/chambre-lits-jumeaux.jpg" data-caption="Chambre bleue, deux lits simples">
+            <img src="photos/chambre-lits-jumeaux.jpg" alt="Chambre bleue avec deux lits simples" loading="lazy" width="1600" height="1200">
+          </button>
+          <h3><i aria-hidden="true"></i>Chambre bleue</h3>
+          <ul>
+            <li>2 lits simples</li>
+            <li>Accès à la terrasse</li>
+          </ul>
+        </article>
+        <article class="room" style="--room:var(--jaune);--room-bg:var(--jaune-bg)">
+          <button class="shot" type="button" data-full="photos/chambre-lit-double.jpg" data-caption="Chambre jaune, lit double de 140 cm">
+            <img src="photos/chambre-lit-double.jpg" alt="Chambre jaune avec un lit double" loading="lazy" width="1600" height="1200">
+          </button>
+          <h3><i aria-hidden="true"></i>Chambre jaune</h3>
+          <ul>
+            <li>1 lit double de 140 cm</li>
+            <li>Évier</li>
+            <li>Accès à la terrasse</li>
+          </ul>
+        </article>
+        <article class="room" style="--room:var(--rose);--room-bg:var(--rose-bg)">
+          <button class="shot" type="button" data-full="photos/chambre-enfants.jpg" data-caption="Chambre rose, lits superposés et lit gigogne">
+            <img class="pos-rose" src="photos/chambre-enfants.jpg" alt="Chambre rose avec des lits superposés et un lit gigogne" loading="lazy" width="1200" height="1600">
+          </button>
+          <h3><i aria-hidden="true"></i>Chambre rose</h3>
+          <ul>
+            <li>2 lits superposés et 1 lit gigogne</li>
+            <li>Évier</li>
+          </ul>
+        </article>
       </div>
     </div>
   </section>
 
-  <section class="block tint">
-    <div class="container">
-      <h2>Photos</h2>
-      <div class="gallery" id="gallery"></div>
+  <section class="section" id="photos" aria-labelledby="t-photos">
+    <div class="wrap">
+      <h2 id="t-photos">Photos</h2>
+      <div class="gallery">
+        <button class="shot g-sejour" type="button" data-full="photos/sejour-vue-mer.jpg" data-caption="Le séjour face à la mer">
+          <img src="photos/sejour-vue-mer.jpg" alt="Le séjour face à la mer" loading="lazy" width="1600" height="1200">
+          <span>Le séjour</span>
+        </button>
+        <button class="shot g-douche" type="button" data-full="photos/salle-de-douche.jpg" data-caption="La salle de bain avec douche">
+          <img src="photos/salle-de-douche.jpg" alt="La salle de bain avec douche" loading="lazy" width="1200" height="1600">
+          <span>La salle de bain</span>
+        </button>
+        <button class="shot g-manger" type="button" data-full="photos/salle-a-manger.jpg" data-caption="La salle à manger">
+          <img src="photos/salle-a-manger.jpg" alt="La salle à manger" loading="lazy" width="1600" height="1200">
+          <span>La salle à manger</span>
+        </button>
+        <button class="shot g-cuisine" type="button" data-full="photos/cuisine.jpg" data-caption="La cuisine équipée">
+          <img src="photos/cuisine.jpg" alt="La cuisine équipée" loading="lazy" width="1600" height="1200">
+          <span>La cuisine</span>
+        </button>
+        <button class="shot g-garage" type="button" data-full="photos/garage.jpg" data-caption="Le garage dans l'immeuble">
+          <img src="photos/garage.jpg" alt="Le garage dans l'immeuble" loading="lazy" width="1600" height="1200">
+          <span>Le garage</span>
+        </button>
+      </div>
     </div>
   </section>
 
-  <section class="block">
-    <div class="container">
-      <h2>Bon à savoir</h2>
-      <dl class="infos">
-        <div><dt>Arrivée et départ</dt><dd>Locations à la semaine, du vendredi 17h au vendredi suivant 11h.</dd></div>
-        <div><dt>Prix</dt><dd>Charges comprises, sauf dépassement excessif des consommations : à gérer « comme pour soi ». Le nettoyage de fin de séjour est obligatoire et compris.</dd></div>
-        <div><dt>Réservation</dt><dd>Vous recevez une convention par e-mail. Un acompte confirme la réservation, le solde est versé au plus tard 15 jours avant l'arrivée.</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <section class="contact">
-    <div class="container center">
-      <h2>À bientôt à la mer !</h2>
-      <p class="address">
-        Résidence Las Palmas · Zeedijk 215 · 8670 Koksijde<br>
-        <a href="https://www.google.com/maps/search/?api=1&amp;query=Zeedijk%20215%2C%208670%20Koksijde%2C%20Belgique" target="_blank" rel="noopener">Voir sur la carte</a>
-      </p>
-      <p class="footer">© <span id="year"></span> Las Palmas Coxyde</p>
+  <section class="section tint" id="infos" aria-labelledby="t-infos">
+    <div class="wrap split">
+      <div class="prose">
+        <h2 id="t-infos">Bon à savoir</h2>
+        <p>L'appartement se loue à la semaine, du vendredi au vendredi.</p>
+      </div>
+      <ul class="grouped">
+        <li><span class="badge"><svg class="ic"><use href="#i-in"/></svg></span><span><b>Arrivée</b>Le vendredi à 17h</span></li>
+        <li><span class="badge"><svg class="ic"><use href="#i-out"/></svg></span><span><b>Départ</b>Le vendredi suivant à 11h</span></li>
+        <li><span class="badge"><svg class="ic"><use href="#i-euro"/></svg></span><span><b>Charges comprises</b>Sauf dépassement excessif des consommations : à gérer « comme pour soi ».</span></li>
+        <li><span class="badge"><svg class="ic"><use href="#i-clean"/></svg></span><span><b>Nettoyage compris</b>Le service de nettoyage est obligatoire et compris dans le prix.</span></li>
+        <li><span class="badge"><svg class="ic"><use href="#i-mail"/></svg></span><span><b>Réservation</b>Vous recevez la convention de location par e-mail. Un acompte confirme la réservation, et le solde est à verser au plus tard 15 jours avant l'arrivée.</span></li>
+      </ul>
     </div>
   </section>
 
 </main>
 
-<div class="lightbox" id="lightbox" hidden>
-  <button class="lb-close" aria-label="Fermer">×</button>
-  <button class="lb-prev" aria-label="Précédente">‹</button>
-  <img alt="">
-  <button class="lb-next" aria-label="Suivante">›</button>
-  <p class="lb-caption"></p>
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot-title">À bientôt à la mer !</p>
+    <address>
+      Résidence Las Palmas<br>
+      Zeedijk 215<br>
+      8670 Koksijde
+    </address>
+    <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Zeedijk%20215%2C%208670%20Koksijde%2C%20Belgique" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg>Voir sur la carte</a>
+    <p class="copy">© <span id="year">2026</span> Las Palmas Coxyde</p>
+  </div>
+</footer>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Photos" hidden>
+  <figure>
+    <img alt="">
+    <figcaption><span class="v-cap"></span><span class="v-count"></span></figcaption>
+  </figure>
+  <button class="v-btn v-close" type="button" aria-label="Fermer"><svg class="ic"><use href="#i-x"/></svg></button>
+  <button class="v-btn v-prev" type="button" aria-label="Photo précédente"><svg class="ic"><use href="#i-left"/></svg></button>
+  <button class="v-btn v-next" type="button" aria-label="Photo suivante"><svg class="ic"><use href="#i-right"/></svg></button>
 </div>
 
-<script src="js/photos.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

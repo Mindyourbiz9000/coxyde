@@ -7,9 +7,11 @@ pour générer les conventions de location en PDF.
 
 ```
 site/                 Fichiers publiés (100 % statique)
-  index.html          Page publique
-  js/photos.js        Liste des photos et légendes de la galerie
-  photos/             Photos (hero.jpg + 01.jpg, 02.jpg, ...)
+  index.html          Page publique (photos, chambres, infos pratiques)
+  css/style.css       Mise en page (clair et sombre selon le réglage du téléphone)
+  js/main.js          Visionneuse de photos (clavier et glissement du doigt)
+  fonts/              Police des titres (Young Serif, licence OFL)
+  photos/             Photos de l'appartement
   admin/              Page admin protégée par mot de passe
     contrat.js        Mise en page du PDF (même texte que la convention actuelle)
 infra/template.yaml   CloudFormation : S3 privé + CloudFront + fonction de protection /admin
@@ -66,9 +68,12 @@ Les coordonnées de la propriétaire, l'adresse de l'appartement et l'IBAN sont 
 
 ## Ajouter des photos
 
-Déposer les fichiers dans `site/photos/` (`hero.jpg` pour la grande photo d'accueil,
-`01.jpg`, `02.jpg`, ... pour la galerie), adapter les légendes dans `site/js/photos.js`,
-puis lancer `./deploy.sh`.
+Déposer le fichier dans `site/photos/`, puis dans `site/index.html` copier un bloc
+`<button class="shot" ...>` de la section « Photos » (ou d'une chambre) et changer le nom
+du fichier et la légende. La grande photo d'accueil est `photos/sejour-vue-mer.jpg`.
+La visionneuse reprend toutes les photos de la page, dans l'ordre. Ensuite lancer `./deploy.sh`.
+
+Pour éclaircir une photo terne : `python3 tools/embellir-photos.py source.jpg site/photos/nom.jpg`.
 
 ## Tester en local
 
